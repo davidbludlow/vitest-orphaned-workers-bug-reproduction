@@ -8,6 +8,7 @@ export default defineConfig({
     // - jsdom environment (heavier, takes longer)
     isolate: false,
     environment: 'jsdom',
+    include: ['test/**/*.test.js'],
     
     // WORKAROUND: Uncomment the line below to fix the issue
     // pool: 'threads',
