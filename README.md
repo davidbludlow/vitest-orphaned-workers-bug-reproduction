@@ -1,4 +1,6 @@
-# Vitest Orphaned Workers Bug Reproduction
+# Bug Reproduction Example for Vitest Orphaned Workers Bug
+
+This repo was made just for the https://github.com/vitest-dev/vitest/issues/8800 bug report.
 
 Fork pool workers become orphaned when parent process receives SIGPIPE.
 
