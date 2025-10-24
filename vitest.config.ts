@@ -5,7 +5,9 @@ export default defineConfig({
     // This combination causes the bug:
     // - Default pool is 'forks'
     // - isolate: false
+    // - jsdom environment (heavier, takes longer)
     isolate: false,
+    environment: 'jsdom',
     
     // WORKAROUND: Uncomment the line below to fix the issue
     // pool: 'threads',

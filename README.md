@@ -25,15 +25,17 @@ npm install
 
 1. **Run the test with pipe to trigger SIGPIPE:**
    ```bash
-   npm run test 2>&1 | head -10
+   npm run test 2>&1 | head -3
    ```
+   
+   Note: Using `head -3` breaks the pipe very early, ensuring workers are still running.
 
 2. **Check for orphaned workers immediately after:**
    ```bash
    ps aux | grep 'node (vitest'
    ```
    
-   You should see 7 workers still running (matching CPU cores).
+   You should see multiple workers still running (3-7 depending on CPU cores).
 
 3. **Monitor memory usage over time:**
    ```bash
@@ -54,9 +56,9 @@ All vitest processes (parent and workers) should terminate when the parent recei
 ## Actual Behavior
 
 - Parent vitest process exits when `head` closes the pipe
-- 7 worker processes remain running (orphaned)
-- Workers never terminate and continue consuming CPU (75-80% each)
-- Memory usage grows over ~10 minutes to 16GB total
+- Multiple worker processes remain running (orphaned) - typically 3-7 depending on CPU cores
+- Workers never terminate and continue consuming CPU (~100% each)
+- Memory usage grows over time, eventually consuming excessive RAM (16GB+ reported)
 
 ## Workaround
 
