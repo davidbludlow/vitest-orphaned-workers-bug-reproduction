@@ -2,14 +2,11 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    // This combination causes the bug:
-    // - Default pool is 'forks'
-    // - isolate: false
-    // - jsdom environment (heavier, takes longer)
-    isolate: false,
     environment: 'jsdom',
     include: ['test/**/*.test.js'],
-    
+
+    // Default pool is 'forks' - this causes the bug when parent process receives SIGPIPE
+
     // WORKAROUND: Uncomment the line below to fix the issue
     // pool: 'threads',
   },

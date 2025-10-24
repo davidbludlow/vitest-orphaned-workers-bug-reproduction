@@ -1,5 +1,5 @@
 {
-  "name": "vitest-orphaned-workers-repro",
+  "name": "vitest-orphaned-workers-bug-reproduction",
   "version": "1.0.0",
   "description": "Minimal reproduction for vitest orphaned workers bug",
   "type": "module",
