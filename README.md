@@ -9,7 +9,7 @@ When using the default fork pool, vitest workers become orphaned if the parent p
 ## Reproduction
 
 ```bash
-npm run test 2>&1 | head -3
+npx vitest run 2>&1 | head -3
 ```
 
 Then check for orphaned workers:
@@ -50,4 +50,5 @@ export default defineConfig({
 
 - Vitest 3.2.4
 - Node 22.x  
-- Linux/Unix (requires shell pipes)
+- WSL (Ubuntu) on Windows 11 64-bit
+- Linux/Unix environments with shell pipes

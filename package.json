@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "description": "Minimal reproduction for vitest orphaned workers bug",
   "type": "module",
-  "scripts": {
-    "test": "vitest run"
-  },
+
   "devDependencies": {
     "jsdom": "^27.0.1",
     "vitest": "^3.2.4"
